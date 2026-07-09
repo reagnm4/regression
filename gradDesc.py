@@ -10,7 +10,7 @@ y = true_w * X[:, 0] + true_b + np.random.normal(0, 1, size=n)
 
 w = 0.0
 b = 0.0
-lr = 0.01
+lr = 0.1
 epochs = 1000
 x = X[:, 0]
 
@@ -19,10 +19,10 @@ for epoch in range(epochs):
 
     residuals = y - y_pred
     dw = -2 * np.mean(residuals * x)
-    db = -1 * np.mean(residuals * x)
+    db = -2 * np.mean(residuals)
 
     w = w - lr * dw
     b = b - lr * db
-    
+
     if epoch % 100 == 0:
         print(epoch, np.mean(residuals ** 2), w, b)
